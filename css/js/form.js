@@ -9,6 +9,11 @@ botaoAdicionar.addEventListener("click", function(event){
 
     // criando a linha e as celulas da tabela do novo paciente
     var pacienteTr = document.montaTr(paciente);
+
+    // alocando a linha na tabela
+    var tabela = document.querySelector("#tabela-pacientes");
+
+        tabela.appendChild(pacienteTr);
 });
 
 function obtemPacienteDoFormulario(form) {
@@ -24,5 +29,22 @@ function obtemPacienteDoFormulario(form) {
 }
 
 function montaTr() {
-    
+    var pacienteTr= document.createElement("tr");
+    pacienteTr.classList.add("paciente");
+
+    pacienteTr.appendChild(montaTd(paciente.nome, "info-nome"));
+    pacienteTr.appendChild(montaTd(paciente.peso, "info-peso"));
+    pacienteTr.appendChild(montaTd(paciente.altura, "info-altura"));
+    pacienteTr.appendChild(montaTd(paciente.gordura, "info-gordura"));
+    pacienteTr.appendChild(montaTd(paciente.imc, "info-imc"));
+
+    return pacienteTr;
+}
+
+function montaTd(dado, classe){
+    var td = document.createElement("td");
+    td.textContent = dado;
+    td.classList.add(classe);
+
+    return td;
 }
